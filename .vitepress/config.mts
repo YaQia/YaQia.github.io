@@ -2,6 +2,9 @@ import { defineConfig } from "vitepress";
 import { autoSidebar, autoNav } from "./sidebar";
 import { imageCaption } from "./image-caption";
 
+// 站点根地址：sitemap 与 canonical 共用，将来换自定义域名只改这一处。
+const HOSTNAME = "https://yaqia.github.io";
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   lang: "zh-CN",
@@ -17,6 +20,19 @@ export default defineConfig({
       },
     ],
   ],
+  // 构建时生成 /sitemap.xml，供 Google Search Console 提交。
+  sitemap: {
+    hostname: HOSTNAME,
+  },
+  // cleanUrls 未开启，规范 URL 带 .html（如 /blogs/drools.html），
+  // 给每页注入指向它的 canonical，避免 /x 与 /x.html 被当成两个页面。
+  transformHead({ pageData }) {
+    if (pageData.relativePath === "404.md") return [];
+    const path = pageData.relativePath
+      .replace(/(^|\/)index\.md$/, "$1")
+      .replace(/\.md$/, ".html");
+    return [["link", { rel: "canonical", href: `${HOSTNAME}/${path}` }]];
+  },
   markdown: {
     math: true,
     config: (md) => {
