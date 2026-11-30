@@ -7,6 +7,16 @@ export default defineConfig({
   lang: "zh-CN",
   title: "Yao Yiqi's Blogs",
   description: "各种各样的知识，操作系统、云计算、机器学习，甚至是前端...",
+  head: [
+    // Google Search Console 站点所有权验证，会注入到每个页面的 <head> 中。
+    [
+      "meta",
+      {
+        name: "google-site-verification",
+        content: "Yt60fB7PE_KrYN2v6rVV_Hei87nK_sLzhP8xqyNyoUo",
+      },
+    ],
+  ],
   markdown: {
     math: true,
     config: (md) => {
